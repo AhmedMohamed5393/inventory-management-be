@@ -1,14 +1,10 @@
-import bcrypt from 'bcrypt';
-
-const SALT_ROUNDS = 10;
+import * as bcrypt from 'bcrypt';
 
 export async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, SALT_ROUNDS);
+    const saltRounds = 10;
+    return bcrypt.hash(password, saltRounds);
 }
 
-export async function comparePasswords(
-  plainPassword: string,
-  hashedPassword: string,
-): Promise<boolean> {
-  return bcrypt.compare(plainPassword, hashedPassword);
+export async function comparePasswords(plainPassword: string, hashedPassword: string): Promise<boolean> {
+    return bcrypt.compare(plainPassword, hashedPassword);
 }
