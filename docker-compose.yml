@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7.0
+    restart: always
+    ports:
+      - '${DB_PORT}:${DB_PORT}'
+    volumes:
+      - mongo-data:/data/db
+
+  app:
+    build: .
+    environment:
+      - DB_URI=${DB_URI}
+      - PORT=${PORT}
+    ports:
+      - '${PORT}:${PORT}'
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
